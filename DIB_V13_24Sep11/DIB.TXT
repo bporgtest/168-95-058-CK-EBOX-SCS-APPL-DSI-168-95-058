@@ -1,0 +1,260 @@
+DIB.TXT
+-------
+
+Notes on DIB Versions.
+
+To Do
+
+1.   Check NVCFG Defaults
+5.   Add reset to clear E-stop/Lock?
+
+
+Version 0.13 - 9/20/2011
+------------------------
+ROB Version:
+DIB: Mode:App  Ver:0.13 - 9/23/11  Bootload Ver:1.11  PV:1 HWCFG:10
+APP CRC:  C469h OK
+File:  ROB_V13.HEX
+
+1)  Added DIB_ROB variant
+  a.  Added ROB status values for 4 Local Interlocks
+  b.  Added OVERRIDE state to keep SYS_ILOCK on during override
+  c.  Enable V24 and VROBO measurements (AMM)
+  d.  Support OVERRIDE switch input
+  c.  Handle 3 seperate LOC LOCK inputs
+  e.  Handle Lock WDOG timing function
+  f.  Ignore feedback status signal checks during OVERRIDE
+
+
+OPR Version:
+APP CRC:  2DE4h OK
+DIB: DeviceID:  100  SWName:[OPRIf_App]  serno: 65535
+DIB: Mode:App  Ver:0.13 - 9/23/11  Bootload Ver:1.11  PV:1 HWCFG:9
+File:  OPR_V13.HEX
+
+DIB Version:
+APP CRC:  0075h OK
+DIB: DeviceID:  106  SWName:[CIBIf_App]  serno: 3
+DIB: Mode:App  Ver:0.13 - 9/23/11  Bootload Ver:1.11  PV:1 HWCFG:8
+File: CIB_V13.HEX
+
+SCS Version:
+APP CRC:  9442h OK
+DIB: DeviceID:  102  SWName:[SCSIf_App]  serno: 3
+DIB: Mode:App  Ver:0.13 - 9/23/11  Bootload Ver:1.11  PV:1 HWCFG:7
+File: SCS_V13.HEX
+
+
+Version 0.12 - 8/22/2011
+------------------------
+TLS Version
+DIB: Mode:App  Ver:0.12 - 8/22/11  Bootload Ver:1.10  PV:1 HWCFG:5
+File:  TLS_V12.HEX
+
+1) Fix VDD Bug
+#define  ENB_VMON_FIX       1
+Now the VDD monitor will be kept at the Low Threshold except when
+Flash programming.  This overcomes a bug in the silicon that causes
+the VDD output to drop to the low level (2.2V) instead of normal 2.6V, 
+and results in a continuous reset lockup.
+
+
+
+Version 0.11 - 8/17/2011
+------------------------
+CIB Version
+DIB[ 7]: DeviceID:  106  SWName:[CIBIf_App]  serno: 2
+DIB[ 7]: Mode:App  Ver:0.11 - 8/17/11  Bootload Ver:1.01  PV:1 HWCFG:8
+APP CRC:  6099h OK
+
+1)  Fixed bug in LOCK_BYPASS
+The incorrect bit mask was used to set/clear the
+Lock Bypass.   The only user of this is the 
+DIB JBOX, CIB front panel lamps.
+
+
+Version 0.10 - 5/20/2011
+------------------------
+
+1) Add SCS, CIB, OP versions
+2) Add LOCK_BYPASS state
+
+Version 0.09 - 5/03/2011
+------------------------
+CAS Version
+DIB[11]: DeviceID:  110  SWName:[CASIf_App]  serno: 2
+DIB[11]: Mode:App  Ver:0.09 - 5/09/11  Bootload Ver:1.01  PV:1 HWCFG:6
+APP CRC:  8A19h OK
+
+Changes:
+1)  Add CAS variant
+New NV defaults for CAS
+Support V24 Mon
+Remove many I/O pins
+
+
+Version 0.08 - 4/22/2011
+------------------------
+TLS Version:
+DIB[ 4]: DeviceID:  103  SWName:[TLSIf_App]  serno: 2
+DIB[ 4]: Mode:App  Ver:0.08 - 4/22/11  Bootload Ver:1.01  PV:1 HWCFG:5
+APP CRC:  9D22h OK
+
+Changes:
+1) Added TLS variant
+
+
+DIB Version:
+DIB[ 1]: DeviceID: 4001  SWName:[DevIf_App]  serno: 65535
+DIB[ 1]: Mode:App  Ver:0.08 - 4/22/11  Bootload Ver:1.01  PV:1 HWCFG:1
+APP CRC:  8F55h OK
+
+
+
+Version 0.07 - 3/25/2011
+------------------------
+SIB Version:
+DIB[ 1]: DeviceID:  100  SWName:[SibIf_App]  serno: 17
+DIB[ 1]: Mode:App  Ver:0.07 - 3/25/11  Bootload Ver:1.00  PV:1 HWCFG:2
+APP CRC:  3A62h OK
+
+1)   Reports HWCFG = 2
+2)  Change APP name to "SibIf_App"
+
+ESM Version:
+DIB[ 6]: DeviceID:  105  SWName:[EsmIf_App]  serno: 1
+DIB[ 6]: Mode:App  Ver:0.07 - 3/25/11  Bootload Ver:1.00  PV:1 HWCFG:3
+APP CRC:  0A57h OK
+
+1.  Local Interlock Output is now configurable.
+If Local Lock Gen flag (LKCAP_GEN) is true, then Local Lock is sent
+according to RME (as before).  If false, then no local lock is sent,
+instead it is always clear.
+
+2. Default
+  CFG_CAPABILITIES now 0x0633 (was0x0733)
+
+
+Version 0.07 - 3/16/2011
+------------------------
+DIB[ 2]: DeviceID:  101  SWName:[AMMIf_App]  serno: 1
+DIB[ 2]: Mode:App  Ver:0.07 - 3/18/11  Bootload Ver:1.01  PV:1 HWCFG:4
+APP CRC:  BB0Eh OK
+
+Adding support for AMM.
+
+
+1)  Add AMM Features
+
+2)  Add Voltage Monitor
+
+3)  Send HWCFG == BOARD type
+
+
+Version 0.06 - 3/09/2011
+------------------------
+
+From SIB version 0.05
+Add E-Stop Safety Module (STC Table Module)
+
+1)  Ported SIB V0.05 to DIB
+Now supports all variants:
+   DIB, SIB, ESM
+
+Last built for ESM.
+
+
+
+Version 0.05 - 2/15/2011
+------------------------
+
+DIB[ 1]: DeviceID:  100  SWName:[SimIf_App]  serno: 17
+DIB[ 1]: Mode:App   Ver:0.05 - 1/20/11   Bootload Ver:1.00   Protocol Ver: 1
+
+
+Changes:
+1)  Added debug error values
+Now all faults will increment an error counter (dib_err_cnt) and
+set a DIB fault code.   The error count is for debug only and is
+not communicated.  New errors:
+  #define  DIB_BADCRC_ERR     3      // Comm CRC error
+  #define  DIB_BADCMD_ERR     4      // Comm Bad Command error
+  #define  DIB_BADLEN_ERR     5      // Comm Bad Length error
+  #define  DIB_FIFO_ERR       6      // Comm FIFO overrun error
+  #define  DIB_CANOVR_ERR     7      // CAN RX overrun error  (SIM ONLY)
+
+
+2)  Clear FIFO Fault
+Now if a RX FIFO overflow fault is detected, the flag (OVR0) is
+cleared in the ISR.   Previously until this flag was cleared, the
+FIFO rejected incoming characters and resulted in a comm lockup.
+
+Note: When the Config data is saved using cfgsave(), the interrupts
+are blocked for about 50ms, so a comm fault occurs in the ELCC.  Once this
+happens, the SIB would be locked up.  Now the fault occurs, but the next
+comm message recovers.
+
+3)  Turn OFF LED if comm fault
+Now if the RX comm handler detects a fault (CRC etc), then it will
+turn off the LED before exiting.
+
+
+4)  Added COMM_RUN flag
+Now DIB_UPDATE cmd can set/clear a new COMM_RUN flag.
+In RUN mode, the comm timeout timer is set to a tight limit (50ms)
+Else in SETUP mode, the comm timeout timer is looser (500ms)
+
+New NVCFG parameter:
+   #define   CFG_STBY_TMOUT           16   // Standby Comm Timeout (msec)
+   Default = 500
+
+5)  New SI20 format
+Merge DIPSW with DIB_State.
+Dib_error now 8-bits.
+
+6)  Error Masks
+New NVCFG parameter enables errors:
+#define   CFG_ERR_ENB              18   // Error mask
+   #define   ERR_CFG_ENB    0x01    // 1=enable: DIB_CFG_CRC_ERR, DIB_CFG_DEF_ERR
+   #define   ERR_COMM_ENB   0x02    // 1=enable: DIB_BADCRC_ERR, DIB_BADCMD_ERR, DIB_BADLEN_ERR,DIB_FIFO_ERR
+   #define   ERR_TMOUT_ENB  0x04    // 1=enable: DIB_TMOUT_ERR
+   #define   ERR_CAB_ENB    0x08    // 1=enable: DIB_ESCAB_ERR, DIB_LKCAB_ERR
+   #define   ERR_STAT_ENB   0x10    // 1=enable: DIB_ESSTAT_ERR, DIB_LKSTAT_ERR
+   #define   ERR_CAN_ENB    0x20    // 1=enable: DIB_CANOVR_ERR
+
+7)  New STATUS Faults
+DIB now checks for Cable Disconnects and System Status.
+  #define  DIB_ESCAB_ERR      9      // EStop Cable Unplugged
+  #define  DIB_LKCAB_ERR     10      // Lock Cable Unplugged
+  #define  DIB_ESSTAT_ERR    11      // Sys EStop Status Error
+  #define  DIB_LKSTAT_ERR    12      // Sys Lock Status Error
+Any fault will declare error and returns to NRDY state.
+
+There is a delay after SYS_ESTOP or SYS_LOCK changes before checking the status
+feedback, set by NVCFG parameter:
+/*  CFG_STAT_DLY             17   */ 500,     /* Delay for status check (msec) */
+
+8)  SYS_ESTOP status reply now only based on monitoring actual
+hardware signal, does not use the "commanded value" from DIB_DIBUPDATE_CMD.
+
+
+9)  UART0 is high priority IRQ, CAN0 is Low Priority
+Avoids occasional RS485 FIFO overrun, due to CAN activity.
+
+10)  Multiple Configurations:
+   DIB
+   SIB
+   ESM
+
+Version 0.04 - 1/09/2011
+------------------------
+
+First version released on simulator to ACC.
+
+DIB[ 2]: DeviceID:  101  SWName:[SimIf_App]  serno: 2
+DIB[ 2]: Mode:App   Ver:0.04 - 1/09/11   Bootload Ver:1.00   Protocol Ver: 1
+DIB[ 2]: Boot CRC:  OK App CRC:  OK   APP Found    Flash:  Locked
+DIB[ 2]: AppEnd:3FFFh  AppSiz: 24
+APP CRC:  9836h OK
+
+
